@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PhotoSift is a free, open-source Android and iOS gallery. Review duplicates, organize photos by source and keep favorites on your phone.">
+<title>PhotoSift — A little lighter, daily.</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./" class="brand"><img src="icon.png" width="38" height="38" alt="">PhotoSift</a>
+<nav><a href="#tour">Tour</a><a href="#install">Install</a><a href="https://github.com/BalaAdithiyan/PhotoSift">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="tag"><i></i> OPEN SOURCE &nbsp; / &nbsp; MOBILE PREVIEW</div>
+<h1>Less clutter.<br><em>More keepers.</em></h1>
+<p>A private gallery that sorts your camera roll, spots similar shots and helps you pick your favorites, one swipe at a time.</p>
+<div class="row"><a class="button apk" href="https://github.com/BalaAdithiyan/PhotoSift/releases">Android releases ↓</a><a class="button secondary" href="#iphone">iPhone setup ↗</a></div>
+<small>Free forever under MIT · No ads or account</small></div>
+<div class="stage">
+<div class="ring"></div><img src="home.png" class="phone back" alt="PhotoSift home screen showing smart collections and storage estimates" width="780" height="1688">
+<img src="review.png" class="phone front" alt="A sample photo in a Daily 20 review" width="780" height="1688">
+<span class="badge">♥ &nbsp;Favorite</span>
+</div>
+</section>
+<section class="tour" id="tour">
+<div><div class="tag">01 &nbsp; / &nbsp; DAILY 20</div>
+<h2>Twenty photos.<br>One small habit.</h2>
+<p>Try a swipe on this sample card or use the buttons. A left swipe adds a photo to your review tray. You can change your mind before you confirm.</p>
+<small>Demo only · No access to your photos</small></div>
+<div class="demo">
+<div id="sample" aria-label="Swipe the sample landscape">
+<svg viewBox="0 0 400 250" role="img" aria-label="Illustration of the sun above a mountain lake"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dafc5"/><stop offset="1" stop-color="#ffe1a5"/></linearGradient></defs>
+<rect width="400" height="250" fill="url(#sky)"/><circle cx="256" cy="100" r="47" fill="#fff4b1"/><path fill="#508985" d="M0 65 110 153 171 100 240 143 330 74 400 135V250H0Z"/><path fill="#1f6362" d="M0 99 96 170 180 142 233 172 400 101V250H0Z"/><path fill="#103e3d" d="M0 137 126 190 252 205 400 151V250H0Z"/></svg></div>
+<div class="controls"><button data-act="0">← Review</button><button data-act="1">↑ Favorite</button><button data-act="2">↓ Skip</button><button data-act="3">Keep →</button></div>
+<div id="result" aria-live="polite">Swipe the card in any direction</div></div>
+</section>
+<section class="features">
+<article><b>02 / ORGANIZE</b><h3>Where did it come from?</h3><p>Find camera photos, screenshots and downloads alongside WhatsApp, Telegram and Instagram images. Correct an estimated source anytime.</p></article>
+<article><b>03 / COMPARE</b><h3>Pick your best shot.</h3><p>Compare duplicates and similar shots. Get a suggestion based on detail, exposure and resolution. You always have the final say.</p></article>
+<article><b>04 / REDISCOVER</b><h3>Look back a little.</h3><p>See photos from this day in past years. Save favorites, build albums and tag the moments you want to revisit.</p></article>
+</section>
+<section id="install">
+<div class="tag">INSTALL &nbsp; / &nbsp; 0.1.0 PREVIEW</div>
+<h2>Keep your photos close.</h2>
+<p>Analysis happens on your phone. Start with a backed-up album while physical-device testing is pending. Changes in a synced photo library may reach other devices.</p>
+<div class="platforms">
+<div><h3>Android 11+</h3><p>Download the APK and check its SHA-256 against the release checksum. Open it on your phone and approve installation for this source.</p><a class="button apk" href="https://github.com/BalaAdithiyan/PhotoSift/releases">Android releases ↓</a></div>
+<div id="iphone"><h3>iOS 16+</h3><p>Build from source on a Mac using Flutter and Xcode. Select your signing team and run on your iPhone. This preview is available as source only on iOS.</p><a class="button secondary" href="https://github.com/BalaAdithiyan/PhotoSift#install">Build instructions ↗</a></div>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="./"><img width="32" height="32" src="icon.png" alt=""> PhotoSift</a><nav>
+<a href="https://github.com/BalaAdithiyan/PhotoSift/archive/refs/heads/main.zip">Source ZIP</a>
+<a href="https://github.com/BalaAdithiyan/PhotoSift/releases">Releases</a>
+<a href="https://github.com/BalaAdithiyan/PhotoSift/blob/main/PRIVACY.md">Privacy</a>
+<a href="https://github.com/BalaAdithiyan/PhotoSift/issues">Report a bug</a>
+<a href="https://github.com/BalaAdithiyan/PhotoSift/blob/main/CONTRIBUTING.md">Contribute</a></nav></footer>
+<script src="demo.js"></script>
+</body></html>
