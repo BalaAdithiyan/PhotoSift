@@ -1,0 +1,26 @@
+name: photosift
+description: A private offline gallery and photo review app.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  drift: 2.28.2
+  sqlite3_flutter_libs: 0.5.39
+  path_provider: ^2.1.5
+  photo_manager: ^3.7.1
+  local_auth: ^2.3.0
+  image: ^4.5.4
+  share_plus: ^11.1.0
+  battery_plus: ^6.2.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true

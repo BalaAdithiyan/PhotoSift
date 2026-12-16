@@ -1,0 +1,80 @@
+name: Mobile
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['website/**', '**.md', 'docs/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.7
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.7
+          cache: true
+      - run: flutter build ios --release --no-codesign
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.7
+          cache: true
+      - run: flutter pub get
+      - name: Build APK
+        env:
+          ANDROID_KEYSTORE: ${{ github.event_name == 'push' && secrets.ANDROID_KEYSTORE || '' }}
+          ANDROID_PASSWORD: ${{ github.event_name == 'push' && secrets.ANDROID_PASSWORD || '' }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE" ]; then
+            export KEY_PATH="$RUNNER_TEMP/release.p12"
+            printf %s "$ANDROID_KEYSTORE" | base64 -d > "$KEY_PATH"
+            flutter build apk --release --build-number=$GITHUB_RUN_NUMBER
+            cp build/app/outputs/flutter-apk/app-release.apk PhotoSift.apk
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs PhotoSift.apk
+            sha256sum PhotoSift.apk > PhotoSift.apk.sha256
+          else
+            unset ANDROID_PASSWORD
+            flutter build apk --debug
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: android
+          path: PhotoSift.apk*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [verify, android, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+      - run: gh release create "$GITHUB_REF_NAME" PhotoSift.apk PhotoSift.apk.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --notes "Preview for testing. Back up photos before cleanup. Physical device testing pending."
+        env:
+          GH_TOKEN: ${{ github.token }}
+
