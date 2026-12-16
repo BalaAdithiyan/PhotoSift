@@ -32,8 +32,9 @@ class Store extends GeneratedDatabase {
     for (final row in await customSelect('SELECT * FROM entries').get())
       row.read<String>('k'): jsonDecode(row.read<String>('v')) as Data,
   };
-  Future<void> save(String key, Data value) => customStatement(
+  Future<void> save(String key, Data value) => saveRaw(key, jsonEncode(value));
+  Future<void> saveRaw(String key, String value) => customStatement(
     'INSERT OR REPLACE INTO entries VALUES (?,?)',
-    [key, jsonEncode(value)],
+    [key, value],
   );
 }

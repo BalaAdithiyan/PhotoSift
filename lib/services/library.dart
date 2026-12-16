@@ -36,6 +36,11 @@ Future<Uint8List?> preview(AssetEntity asset, int side) async {
 class Library extends ChangeNotifier {
   Library(this.db);
   final Store db;
+  Future<Uint8List?> thumbnail(Shot p, int side) async {
+    final asset = assets[p.id];
+    return asset == null ? null : preview(asset, side);
+  }
+
   final auth = LocalAuthentication();
   Map<String, Data> records = {};
   Data state = {};
@@ -54,6 +59,7 @@ class Library extends ChangeNotifier {
   bool get lockEnabled => state['lock'] == true;
   List get queue => state['queue'] ??= [];
   List get history => state['history'] ??= [];
+  Data get stamps => state['stamps'] ??= <String, dynamic>{};
   List get tray => state['tray'] ??= [];
   List<Shot> get pending => tray
       .map((id) => items[id])
@@ -173,7 +179,8 @@ class Library extends ChangeNotifier {
       items = next;
       assets = media;
       queue.removeWhere((id) => items[id]?.protected != false);
-      tray.removeWhere((id) => items[id]?.protected != false);
+      reconcileTray();
+      await persist();
       status = '';
       if (active && !locked) scan(token);
     } catch (_) {
@@ -184,6 +191,22 @@ class Library extends ChangeNotifier {
       loading = false;
       notifyListeners();
     }
+  }
+
+  void reconcileTray() {
+    tray.removeWhere(
+      (id) =>
+          items[id]?.protected != false ||
+          !stamps.containsKey(id) ||
+          stamps[id] != items[id]?.data['stamp'],
+    );
+    final remaining = tray.toSet();
+    stamps.removeWhere((id, _) => !remaining.contains(id));
+    history.removeWhere(
+      (h) =>
+          !items.containsKey(h['id']) ||
+          (h['action'] == 'Remove' && !remaining.contains(h['id'])),
+    );
   }
 
   Future<void> scan(int token) async {
@@ -236,8 +259,8 @@ class Library extends ChangeNotifier {
     final values = p == null ? null : jsonEncode(p.data);
     notifyListeners();
     return db.transaction(() async {
-      if (p != null) await db.save(p.id, jsonDecode(values!));
-      await db.save('@session', jsonDecode(snapshot));
+      if (p != null) await db.saveRaw(p.id, values!);
+      await db.saveRaw('@session', snapshot);
     });
   }
 
@@ -251,8 +274,9 @@ class Library extends ChangeNotifier {
   }
 
   void start(Iterable<Shot> list, String title) {
+    final pendingIds = tray.toSet();
     state['queue'] = list
-        .where((p) => !p.protected && !tray.contains(p.id))
+        .where((p) => !p.protected && !pendingIds.contains(p.id))
         .map((p) => p.id)
         .toList();
     state['history'] = [];
@@ -266,7 +290,10 @@ class Library extends ChangeNotifier {
     if (p == null || p.protected || deleting) return;
     queue.removeAt(0);
     history.add({'id': p.id, 'action': action, 'previous': p.data['reviewed']});
-    if (action == 'Remove') tray.add(p.id);
+    if (action == 'Remove') {
+      tray.add(p.id);
+      stamps[p.id] = p.data['stamp'];
+    }
     if (action == 'Favorite') p.data['heart'] = true;
     if (action != 'Skip') p.data['reviewed'] = true;
     HapticFeedback.selectionClick();
@@ -303,6 +330,7 @@ class Library extends ChangeNotifier {
             a.isFavorite ||
             items[id]?.protected != false ||
             !tray.contains(id) ||
+            stamps[id] != items[id]?.data['stamp'] ||
             a.modifiedDateSecond != assets[id]?.modifiedDateSecond) {
           return 'Library changed. Review your selection again.';
         }

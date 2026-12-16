@@ -11,8 +11,7 @@ class Picture extends ConsumerStatefulWidget {
 class _Picture extends ConsumerState<Picture> {
   late Future<Uint8List?> future;
   void fetch() {
-    final a = ref.read(library).assets[widget.photo.id];
-    future = a == null ? Future.value(null) : preview(a, widget.side);
+    future = ref.read(library).thumbnail(widget.photo, widget.side);
   }
 
   @override

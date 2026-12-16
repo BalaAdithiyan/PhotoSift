@@ -16,7 +16,8 @@ const sources = [
 
 String classify(String hint, {bool screenshot = false}) {
   final s = hint.toLowerCase();
-  if (screenshot || RegExp('screenshot|screen shot|screen_capture').hasMatch(s)) {
+  if (screenshot ||
+      RegExp('screenshot|screen shot|screen_capture').hasMatch(s)) {
     return 'Screenshots';
   }
   if (RegExp(r'whatsapp|com\.whatsapp|[-_]wa\d{4}').hasMatch(s)) {

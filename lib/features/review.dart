@@ -126,7 +126,7 @@ class _Review extends ConsumerState<Review> {
     final p = l.current;
     final int total = l.state['total'] ?? 0;
     final done = total - l.queue.length;
-    final direction = delta.dx.abs() > delta.dy.abs()
+    String direction() => delta.dx.abs() > delta.dy.abs()
         ? (delta.dx > 0 ? 'Keep' : 'Remove')
         : (delta.dy > 0 ? 'Skip' : 'Favorite');
     void act(String action) {
@@ -189,7 +189,7 @@ class _Review extends ConsumerState<Review> {
                         ? null
                         : (_) {
                             if (delta.distance > 85) {
-                              act(direction);
+                              act(direction());
                             } else {
                               setState(() => delta = Offset.zero);
                             }
@@ -212,7 +212,7 @@ class _Review extends ConsumerState<Review> {
                           ),
                         ),
                         if (delta.distance > 40)
-                          Center(child: Chip(label: Text(direction))),
+                          Center(child: Chip(label: Text(direction()))),
                       ],
                     ),
                   ),
