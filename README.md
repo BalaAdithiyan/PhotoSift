@@ -2,7 +2,7 @@
 
 A private Flutter gallery for Android 11+ and iOS 16+. Organize the photos you allow, compare similar shots and review a little at a time.
 
-[Website](https://balaadithiyan.github.io/PhotoSift/) · [Android previews and checksums](https://github.com/BalaAdithiyan/PhotoSift/releases) · [Download source](https://github.com/BalaAdithiyan/PhotoSift/archive/refs/heads/main.zip) · [Privacy](PRIVACY.md)
+[Website](https://balaadithiyan.github.io/PhotoSift/) · [Download Android APK](https://github.com/BalaAdithiyan/PhotoSift/releases/download/preview-0.1.0/PhotoSift.apk) · [Android previews and checksums](https://github.com/BalaAdithiyan/PhotoSift/releases) · [Download source](https://github.com/BalaAdithiyan/PhotoSift/archive/refs/heads/main.zip) · [Privacy](PRIVACY.md)
 
 **Preview software.** Start with a backed-up test album. Physical-device verification is pending. Changes made in the system library may propagate to other devices.
 
